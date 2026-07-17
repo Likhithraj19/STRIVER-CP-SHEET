@@ -107,8 +107,7 @@ then
         a2 <= b2 = 4 <= 3 false
         a3 <= b3 = 16 <= 16 
 
-what ever false it came 4 <= 3 just subtract it 4 - 3 = 1 if 1 == k that is 1 == 1
-then k - 1 and then add it to a2
+what ever false it came 4 <= 3 just do missing = 4 * a2 = 4 * 1 = 4 - b2 = 4 - 3 = 1
 
 
 
@@ -116,10 +115,27 @@ then k - 1 and then add it to a2
 */
 
 int n, k;
-int a, b;
 
-bool check(int mid){
+bool check(int mid, vector <long long> &a, vector <long long> &b){
 
+    int powder = 0;
+
+
+    for(int i = 0; i < n; i++){        
+        int need = mid * a[i];
+
+        if(need > b[i]){
+            powder += (need - b[i]);
+
+            if(powder > k){
+                return false;
+            }
+
+        }
+    }
+
+    return true;
+    
 }
 
 int32_t main() {
@@ -127,10 +143,14 @@ int32_t main() {
     cin.tie(nullptr);
 
     cin >> n >> k;
+    vector <long long> a(n), b(n);
 
-    while(n--){
-        cin >> a;
-        cin >> b;
+    for(int i = 0; i < n; i++){
+        cin >> a[i];
+    }
+
+    for(int i = 0; i < n; i++){
+        cin >> b[i];
     }
 
     int low = 0;
@@ -141,7 +161,7 @@ int32_t main() {
     while(low <= high){
         int mid = low + (high - low) / 2;
 
-        if(check(mid)){
+        if(check(mid, a, b)){
             ans = mid;
             low = mid + 1;
         }
